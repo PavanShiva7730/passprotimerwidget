@@ -1,0 +1,144 @@
+<!-- Testbook Pass Pro Urgency Widget -->
+<div id="tb-pro-widget">
+
+  <!-- Logo -->
+  <img 
+    src="https://cdn.testbook.com/1765804154963-186a9cad-241e-4037-8095-d545aac33cf2.png/1765804157.png" 
+    alt="Testbook Logo"
+    class="tb-logo"
+  />
+
+  <p class="tb-title"> 🔥 Unlock Pass Pro</p>
+
+  <p class="tb-price">
+    <span class="old-price">₹299</span>
+    <span class="new-price">₹249</span>
+  </p>
+
+
+  <div id="tb-timer">
+    <span id="hh">00</span>:
+    <span id="mm">00</span>:
+    <span id="ss">00</span>:
+    <span id="ms">000</span>
+  </div>
+
+  <p class="tb-coupon">
+    Use Code: <strong>SEOPV12</strong>
+  </p>
+
+  <a href="https://link.testbook.com/QujsqYQV3Yb"
+     target="_blank"
+     class="tb-btn">
+     Unlock Now
+  </a>
+</div>
+
+<style>
+#tb-pro-widget {
+  max-width: 360px;
+  margin: 16px auto;
+  padding: 16px;
+  text-align: center;
+  background: linear-gradient(135deg, #7a0032, #b3003c);
+  color: #fff;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+}
+
+/* Logo */
+.tb-logo {
+  max-width: 70px;
+  margin-bottom: 8px;
+}
+
+.tb-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.tb-price {
+  margin-bottom: 6px;
+}
+
+.old-price {
+  font-size: 16px;
+  text-decoration: line-through;
+  opacity: 0.8;
+  margin-right: 6px;
+}
+
+.new-price {
+  font-size: 26px;
+  font-weight: bold;
+  color: #00ff88;
+}
+
+.tb-sub {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+#tb-timer {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  background: #00000040;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+#tb-timer span {
+  min-width: 28px;
+  display: inline-block;
+}
+
+#ms {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.tb-coupon {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.tb-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  background: #00c853;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 6px;
+}
+</style>
+
+<script>
+function startMidnightTimer() {
+  function update() {
+    const now = new Date();
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+
+    let diff = midnight - now;
+    if (diff < 0) diff = 0;
+
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const ms = diff % 1000;
+
+    document.getElementById("hh").textContent = String(h).padStart(2, "0");
+    document.getElementById("mm").textContent = String(m).padStart(2, "0");
+    document.getElementById("ss").textContent = String(s).padStart(2, "0");
+    document.getElementById("ms").textContent = String(ms).padStart(3, "0");
+  }
+
+  setInterval(update, 50);
+}
+
+startMidnightTimer();
+</script>
